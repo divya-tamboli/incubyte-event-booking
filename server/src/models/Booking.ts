@@ -13,7 +13,15 @@ const bookingSchema = new Schema<IBooking>(
   {
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },
     event: { type: Schema.Types.ObjectId, ref: "Event", required: true },
-    tickets: { type: Number, required: true, min: 1 },
+    tickets: {
+      type: Number,
+      required: true,
+      min: 1,
+      validate: {
+        validator: Number.isInteger,
+        message: "Tickets must be a whole number",
+      },
+    },
     totalPrice: { type: Number, required: true, min: 0 },
     status: {
       type: String,

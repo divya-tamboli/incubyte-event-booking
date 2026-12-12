@@ -23,7 +23,15 @@ const eventSchema = new Schema<IEvent>(
     },
     date: { type: Date, required: true },
     price: { type: Number, required: true, min: 0 },
-    seatsAvailable: { type: Number, required: true, min: 0 },
+    seatsAvailable: {
+      type: Number,
+      required: true,
+      min: 0,
+      validate: {
+        validator: Number.isInteger,
+        message: "Seats available must be a whole number",
+      },
+    },
     createdBy: {
       type: Schema.Types.ObjectId,
       ref: "User",

@@ -25,3 +25,4 @@ Using the local MongoDB instance and running Express API:
 - Booking cancellation and seat restoration: passed
 - Over-capacity rejection: passed
 - Protected unauthenticated event endpoint: passed
+- Search date range stays restricted to upcoming events: passed

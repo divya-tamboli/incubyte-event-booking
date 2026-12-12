@@ -80,7 +80,7 @@ npm run build
 
 ![Event dashboard](docs/events-page.png)
 
-![Admin event management](docs/events-page.png)
+![Admin event management](docs/admin-events-page.png)
 
 ```bash
 cd client

@@ -35,7 +35,10 @@ export const createEvent = async (req: AuthRequest, res: Response) => {
     });
 
     return res.status(201).json({ message: "Event created", event });
-  } catch {
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
+      return res.status(409).json({ message: "Event code already exists" });
+    }
     return res.status(500).json({ message: "Could not create event" });
   }
 };
@@ -72,6 +75,7 @@ export const searchEvents = async (req: AuthRequest, res: Response) => {
     }
     if (from || to) {
       filter.date = {
+        $gt: new Date(),
         ...(from ? { $gte: new Date(String(from)) } : {}),
         ...(to ? { $lte: new Date(String(to)) } : {}),
       };
@@ -136,7 +140,10 @@ export const updateEvent = async (req: AuthRequest, res: Response) => {
 
     if (!event) return res.status(404).json({ message: "Event not found" });
     return res.status(200).json({ message: "Event updated", event });
-  } catch {
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
+      return res.status(409).json({ message: "Event code already exists" });
+    }
     return res.status(400).json({ message: "Could not update event" });
   }
 };
