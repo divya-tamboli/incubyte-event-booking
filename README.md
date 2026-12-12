@@ -10,7 +10,7 @@ A full-stack event discovery and ticket booking application built with React, Ty
 - JWT-protected event and booking APIs
 - Upcoming-event discovery
 - Search by name, venue, category, date range, and price range
-- Atomic seat reservation and cancellation
+- Conditional seat reservation, booking cancellation, and seat restoration
 - My Bookings view
 - Admin event creation, update, deletion, and seat addition
 - Responsive SPA UI
@@ -42,7 +42,24 @@ Set `MONGO_URI` to a valid MongoDB connection string and set a strong `JWT_SECRE
 
 The API runs at `http://localhost:5000`.
 
-To insert the four upcoming sample events into MongoDB, run `npm run seed` once from the `server` directory. The operation is safe to repeat and will not reset existing seat counts.
+To insert the four upcoming sample events into MongoDB, run this once from the `server` directory. The operation is safe to repeat and will not reset existing seat counts:
+
+```bash
+npm run seed
+```
+
+### Enable admin features
+
+1. Register your account in the app first.
+2. From the `server` directory, promote that account using its registered email:
+
+   ```bash
+   npm run make-admin -- --email you@example.com
+   ```
+
+3. Log out and sign in again. The Admin navigation and event create, edit, delete, and seat-management controls will then be available.
+
+This local operator command only promotes an existing account; public registration cannot assign the admin role.
 
 ## Frontend setup
 
@@ -78,6 +95,8 @@ npm test
 npm run build
 ```
 
+The current automated suite contains 14 focused tests covering ticket-count validation and authentication API behavior. The assessment asks for high test coverage and a visible test-first Red-Green-Refactor history; coverage of event and booking flows remains limited. See [TEST_REPORT.md](TEST_REPORT.md) for verified results and limitations.
+
 ## Screenshots
 
 ![Eventora home page](docs/home-page.png)
@@ -97,8 +116,19 @@ npm run build
 
 ## My AI Usage
 
-This project used GitHub Copilot through the Copilot SDK in VS Code as an AI coding assistant. It was used to analyze the assessment, fix Mongoose and TypeScript issues, build the React interface, write validation tests, and prepare documentation.
+I used GitHub Copilot through the Copilot SDK in VS Code while working on this assessment. I asked it to help investigate TypeScript/Mongoose issues, implement and refine the React and Express application, debug event search and booking flows, add validation tests, and prepare setup and submission documentation.
 
-AI suggestions were reviewed and applied selectively. The resulting application was validated with TypeScript builds and Vitest. AI was helpful for identifying repetitive implementation gaps, route mismatches, and compile errors, but database behavior, validation decisions, and final UI choices were checked against the assessment requirements.
+Copilot helped speed up scaffolding and debugging, but suggestions needed iteration and verification against the requirements. Builds, linting, the focused test suite, and key local workflows were run to check the resulting changes.
 
-The available chat-context transcript is stored in [`prompts/Copilot-SDK-transcript.json`](prompts/Copilot-SDK-transcript.json). It includes redactions for local paths, personal emails, and temporary test credentials.
+The assessment requires the exact, unedited chat history for every AI session in `prompts/`. The currently available [Copilot-SDK-transcript.json](prompts/Copilot-SDK-transcript.json) is only an incomplete session snapshot, not a complete export.
+
+## Submission
+
+The assessment accepts either a public Git repository link or a Git bundle. Before submitting, add the complete, exact AI session exports, commit all final changes, and use the fresh bundle commands below from the repository root:
+
+```bash
+git bundle create Eventora.bundle --all
+git bundle verify Eventora.bundle
+```
+
+Upload the newly created and verified bundle to the assessment portal. Do not upload an older bundle because it will not include uncommitted changes.

@@ -10,6 +10,7 @@
     "build": "tsc --noEmit",
     "start": "tsx src/server.ts",
     "seed": "tsx scripts/seedEvents.ts",
+    "make-admin": "tsx scripts/makeAdmin.ts",
     "test:watch": "vitest"
   },
   "keywords": [],
