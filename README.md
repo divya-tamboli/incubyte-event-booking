@@ -1,4 +1,6 @@
-# Seatly Event Ticket Booking System
+# Eventora Event Ticket Booking System
+
+Eventora is the product name for this assessment implementation; the assessment does not prescribe a product name.
 
 A full-stack event discovery and ticket booking application built with React, TypeScript, Express, MongoDB, and JWT authentication.
 
@@ -40,6 +42,8 @@ Set `MONGO_URI` to a valid MongoDB connection string and set a strong `JWT_SECRE
 
 The API runs at `http://localhost:5000`.
 
+To insert the four upcoming sample events into MongoDB, run `npm run seed` once from the `server` directory. The operation is safe to repeat and will not reset existing seat counts.
+
 ## Frontend setup
 
 ```bash
@@ -76,11 +80,15 @@ npm run build
 
 ## Screenshots
 
+![Eventora home page](docs/home-page.png)
+
 ![Authentication page](docs/auth-page.png)
 
 ![Event dashboard](docs/events-page.png)
 
 ![Admin event management](docs/admin-events-page.png)
+
+![My bookings](docs/bookings-page.png)
 
 ```bash
 cd client
@@ -89,6 +97,8 @@ npm run build
 
 ## My AI Usage
 
-This project used GitHub Copilot CLI in VS Code as an AI coding assistant. It was used to analyze the assessment, create backend boilerplate, fix Mongoose and TypeScript issues, build the React interface, write validation tests, and prepare documentation.
+This project used GitHub Copilot through the Copilot SDK in VS Code as an AI coding assistant. It was used to analyze the assessment, fix Mongoose and TypeScript issues, build the React interface, write validation tests, and prepare documentation.
 
 AI suggestions were reviewed and applied selectively. The resulting application was validated with TypeScript builds and Vitest. AI was helpful for identifying repetitive implementation gaps, route mismatches, and compile errors, but database behavior, validation decisions, and final UI choices were checked against the assessment requirements.
+
+The available chat-context transcript is stored in [`prompts/Copilot-SDK-transcript.json`](prompts/Copilot-SDK-transcript.json). It includes redactions for local paths, personal emails, and temporary test credentials.

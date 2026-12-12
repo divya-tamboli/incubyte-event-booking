@@ -9,6 +9,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc --noEmit",
     "start": "tsx src/server.ts",
+    "seed": "tsx scripts/seedEvents.ts",
     "test:watch": "vitest"
   },
   "keywords": [],

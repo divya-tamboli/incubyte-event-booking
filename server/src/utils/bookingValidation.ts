@@ -1,11 +1,11 @@
 export const validateTicketRequest = (
   tickets: unknown,
-  seatsAvailable: number
+  seatsAvailable?: number
 ): string | null => {
-  if (!Number.isInteger(tickets) || (tickets as number) < 1) {
+  if (typeof tickets !== "number" || !Number.isInteger(tickets) || tickets < 1) {
     return "Tickets must be a positive whole number";
   }
-  if ((tickets as number) > seatsAvailable) {
+  if (seatsAvailable !== undefined && tickets > seatsAvailable) {
     return "Insufficient seats available";
   }
   return null;

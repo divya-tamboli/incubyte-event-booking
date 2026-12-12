@@ -3,14 +3,16 @@ import mongoose from "mongoose";
 import Event from "../models/Event.js";
 import Booking from "../models/Booking.js";
 import type { AuthRequest } from "../middleware/authMiddleware.js";
+import { validateTicketRequest } from "../utils/bookingValidation.js";
 
 export const bookEvent = async (req: AuthRequest, res: Response) => {
   let reservedEventId: mongoose.Types.ObjectId | null = null;
   const { tickets } = req.body;
 
   try {
-    if (!Number.isInteger(tickets) || tickets < 1) {
-      return res.status(400).json({ message: "Tickets must be a positive integer" });
+    const validationError = validateTicketRequest(tickets);
+    if (validationError) {
+      return res.status(400).json({ message: validationError });
     }
 
     const event = await Event.findOneAndUpdate(

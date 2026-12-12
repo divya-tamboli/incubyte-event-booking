@@ -74,10 +74,16 @@ export const searchEvents = async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ message: "Start date must be before end date" });
     }
     if (from || to) {
+      const endDate = to ? String(to) : undefined;
+      const inclusiveEndDate = endDate
+        ? /^\d{4}-\d{2}-\d{2}$/.test(endDate)
+          ? new Date(`${endDate}T23:59:59.999Z`)
+          : new Date(endDate)
+        : undefined;
       filter.date = {
         $gt: new Date(),
         ...(from ? { $gte: new Date(String(from)) } : {}),
-        ...(to ? { $lte: new Date(String(to)) } : {}),
+        ...(inclusiveEndDate ? { $lte: inclusiveEndDate } : {}),
       };
     }
 
