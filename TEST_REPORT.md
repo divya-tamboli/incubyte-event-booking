@@ -26,8 +26,8 @@ Measured with V8 coverage across `server/src/**/*.ts`:
 ## Assessment process limitations
 
 - A new authentication regression test was run red before the duplicate-email race fix and passes green afterward. Earlier feature commits do not all show a test-first Red-Green-Refactor sequence.
-- The available Copilot SDK session snapshot is marked truncated and contains only nine captured turns. The assessment requires exact, unedited chat history for every session; complete exports still need to be added to `prompts/`.
-- The existing assessment bundle predates this readiness pass. Create and verify a new bundle after the final complete AI chat exports are in place.
+- The written assessment asks for exact, unedited AI chat histories. The user reports that the recruiter verbally approved a concise selected summary; `prompts/Copilot-SDK-transcript.json` is labeled as selected and incomplete to reflect that. Confirm the exception with the recruiter if needed.
+- The existing assessment bundle predates this readiness pass. Create and verify a fresh bundle after the selected summary is finalized.
 
 ## Live acceptance workflow
 

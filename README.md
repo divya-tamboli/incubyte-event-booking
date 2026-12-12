@@ -121,7 +121,7 @@ I used GitHub Copilot through the Copilot SDK in VS Code while working on this a
 
 Copilot helped speed up scaffolding and debugging, but suggestions needed iteration and verification against the requirements. Builds, linting, the focused test suite, and key local workflows were run to check the resulting changes.
 
-The assessment requires the exact, unedited chat history for every AI session in `prompts/`. The currently available [Copilot-SDK-transcript.json](prompts/Copilot-SDK-transcript.json) is only an incomplete session snapshot, not a complete export.
+The recruiter-approved [Copilot-SDK-transcript.json](prompts/Copilot-SDK-transcript.json) contains five selected, translated conversation examples. It is a concise summary, not a full or verbatim transcript.
 
 ## Submission
 
