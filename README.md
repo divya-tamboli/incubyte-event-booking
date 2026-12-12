@@ -92,10 +92,11 @@ The application runs at `http://localhost:5173`. Set `VITE_API_URL` in `client/.
 ```bash
 cd server
 npm test
+npm run test:coverage
 npm run build
 ```
 
-The current automated suite contains 14 focused tests covering ticket-count validation and authentication API behavior. The assessment asks for high test coverage and a visible test-first Red-Green-Refactor history; coverage of event and booking flows remains limited. See [TEST_REPORT.md](TEST_REPORT.md) for verified results and limitations.
+The 45 automated tests cover authentication, event management/search, booking, cancellation, seat management, and ticket validation. The measured server source coverage is recorded in [TEST_REPORT.md](TEST_REPORT.md). Tests mock database models for repeatable API checks; a separate local MongoDB workflow is also documented there.
 
 ## Screenshots
 

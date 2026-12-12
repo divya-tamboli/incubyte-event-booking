@@ -5,23 +5,29 @@
 - Backend TypeScript build: passed
 - Frontend TypeScript and Vite production build: passed
 - Frontend ESLint: passed
-- Test files: 2 passed
-- Tests: 14 passed
+- Test files: 4 passed
+- Tests: 45 passed
 - Test command: `npm test`
+- Coverage command: `npm run test:coverage`
 
 ## Coverage
 
-The suite validates positive ticket counts, rejected zero/negative/fractional/non-numeric counts, seat-capacity limits, exact remaining capacity, and sold-out events. Authentication API tests cover required fields, minimum password length, normalized registration values, duplicate email handling (including a unique-index race), and login outcomes.
+The suite covers authentication, event creation/update/delete/search, admin access, booking, cancellation, seat management, and ticket-count validation. API tests mock database models for isolated behavior checks. A separate local MongoDB acceptance workflow is also recorded below.
 
 The local MongoDB seed command adds four future-dated sample events idempotently for a ready-to-browse application.
 
-No coverage percentage has been measured. The current 14 tests cover ticket-count validation and selected authentication flows; they do not constitute high coverage of event management, booking persistence, or cancellation behavior.
+Measured with V8 coverage across `server/src/**/*.ts`:
+
+- Statements: 89.28%
+- Branches: 89.17%
+- Functions: 77.77%
+- Lines: 89.04%
 
 ## Assessment process limitations
 
-- The current commit history contains three commits with Copilot co-author trailers, but does not show a clear test-first Red-Green-Refactor sequence.
+- A new authentication regression test was run red before the duplicate-email race fix and passes green afterward. Earlier feature commits do not all show a test-first Red-Green-Refactor sequence.
 - The available Copilot SDK session snapshot is marked truncated and contains only nine captured turns. The assessment requires exact, unedited chat history for every session; complete exports still need to be added to `prompts/`.
-- The existing assessment bundle predates the current uncommitted changes. Commit the final work and create and verify a new bundle before uploading.
+- The existing assessment bundle predates this readiness pass. Create and verify a new bundle after the final complete AI chat exports are in place.
 
 ## Live acceptance workflow
 

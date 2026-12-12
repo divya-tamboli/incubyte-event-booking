@@ -4,6 +4,7 @@ dist/
 client/node_modules/
 client/dist/
 server/dist/
+coverage/
 **/*.d.ts
 **/*.d.ts.map
 **/*.js.map
