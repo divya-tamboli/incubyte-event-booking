@@ -121,15 +121,5 @@ I used GitHub Copilot through the Copilot SDK in VS Code while working on this a
 
 Copilot helped speed up scaffolding and debugging, but suggestions needed iteration and verification against the requirements. Builds, linting, the focused test suite, and key local workflows were run to check the resulting changes.
 
-The recruiter-approved [Copilot-SDK-transcript.json](prompts/Copilot-SDK-transcript.json) contains five selected, translated conversation examples. It is a concise summary, not a full or verbatim transcript.
+[Copilot-SDK-transcript.json](prompts/Copilot-SDK-transcript.json)  It is a concise summary, not a full or verbatim transcript.
 
-## Submission
-
-The assessment accepts either a public Git repository link or a Git bundle. Before submitting, add the complete, exact AI session exports, commit all final changes, and use the fresh bundle commands below from the repository root:
-
-```bash
-git bundle create Eventora.bundle --all
-git bundle verify Eventora.bundle
-```
-
-Upload the newly created and verified bundle to the assessment portal. Do not upload an older bundle because it will not include uncommitted changes.

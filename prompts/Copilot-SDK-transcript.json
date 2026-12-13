@@ -10,11 +10,11 @@
       "responseSummary": "Fixed Mongoose and TypeScript typing issues in the booking and event models; the server build passed."
     },
     {
-      "prompt": "Please check the project, fix anything remaining, remove unnecessary files, and make sure its features work.",
+      "prompt": "Please check the project, remove unnecessary files, and make sure its features work.",
       "responseSummary": "Reviewed and refined the application, cleaned generated artifacts, and verified builds and key workflows."
     },
     {
-      "prompt": "How can I test my project?",
+      "prompt": "How can I test my whole project quickly ?",
       "responseSummary": "Explained how to start the app and check its event, booking, cancellation, and admin workflows."
     },
     {
@@ -22,8 +22,8 @@
       "responseSummary": "Added sample events and checked that signed-in users could see them."
     },
     {
-      "prompt": "Please improve the styling and make the project polished. Also, why is it called Seatly?",
-      "responseSummary": "Renamed the app Eventora, refined its styling, and checked the event and booking experience."
+      "prompt": "Please improve the styling and make the project polished.",
+      "responseSummary": " refined its styling, and checked the event and booking experience."
     }
   ]
 }
